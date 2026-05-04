@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Convite Especial</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff88;
+  font-family: monospace;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+#terminal {
+  white-space: pre-line;
+}
+
+button {
+  background: #00ff88;
+  border: none;
+  padding: 10px 20px;
+  margin: 10px;
+  font-family: monospace;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Tela 1 -->
+<div id="screen1" class="screen active">
+  <div id="terminal"></div>
+</div>
+
+<!-- Tela 2 -->
+<div id="screen2" class="screen">
+  <h2>⚠ Sistema instável...</h2>
+  <p>Você está preparado para continuar?</p>
+  <button id="btnSim">SIM</button>
+  <button id="btnNao">NÃO</button>
+</div>
+
+<!-- Tela 3 -->
+<div id="screen3" class="screen">
+  <h1>🎓 Convite Especial</h1>
+  <p>Após todos os testes do sistema...</p>
+  <p>Você foi selecionado(a) para uma missão única:</p>
+
+  <h2>Ser meu padrinho de formatura em Informática 💻</h2>
+
+  <p><strong>Data:</strong> XX/XX/XXXX</p>
+  <p><strong>Local:</strong> XXXXX</p>
+
+  <p>Conto com você 🚀</p>
+</div>
+
+<script>
+const text = [
+"Inicializando sistema...",
+"Carregando módulos...",
+"Erro: amizade não encontrada",
+"Executando correção...",
+"if amizade == True:",
+"    acesso = concedido",
+"",
+"Redirecionando..."
+];
+
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("terminal").innerHTML += text[i] + "\\n";
+    i++;
+    setTimeout(typeEffect, 80);
+  } else {
+    setTimeout(() => {
+      showScreen("screen2");
+    }, 1500);
+  }
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("btnSim").addEventListener("click", () => {
+    showScreen("screen3");
+  });
+
+  document.getElementById("btnNao").addEventListener("click", () => {
+    showScreen("screen3");
+  });
+});
+
+typeEffect();
+</script>
+
+</body>
+</html>
